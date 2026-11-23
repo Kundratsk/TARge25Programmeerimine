@@ -11,7 +11,7 @@ using System.Diagnostics;
 using TARge25shop.Models;
 using System.Globalization;
 
-namespace TARge25śhop.Controllers
+namespace TARge25shop.Controllers
 {
     public class AccountController : Controller
     {
@@ -215,14 +215,14 @@ namespace TARge25śhop.Controllers
 
                     var passwordResetLink =
                         Url.Action("ResetPassword", "Account",
-                        new { userId = user.Id, token = token },
+                        new { email = model.Email, token = token },
                         Request.Scheme);
 
                     var emailDto = new EmailDto
                     {
                         To = model.Email,
                         Subject = "Password reset",
-                        Body =  $"Reset your password at this link <a href='{passwordResetLink}'></a>"
+                        Body =  $"Reset your password at this link <a href='{passwordResetLink}'>here</a>"
                     };
 
                     _emailServices.SendEmail(emailDto);
@@ -252,6 +252,30 @@ namespace TARge25śhop.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
         {
+            if (ModelState.IsValid)
+            {
+                var user = await _userManager.FindByEmailAsync(model.Email);
+
+                if (user != null)
+                {
+                    var result = await _userManager.ResetPasswordAsync(user, model.Token, model.Password);
+
+                if (result.Succeeded) 
+                    { 
+                        if (await _userManager.IsLockedOutAsync(user))
+                        {
+                            await _userManager.SetLockoutEndDateAsync(user, DateTimeOffset.UtcNow);
+                        }
+
+                        return View("ResetPasswordConfirmation");
+                    }
+                foreach (var error in result.Errors)
+                    {
+                        ModelState.AddModelError("", error.Description);
+                    }
+                }
+                
+            }
             return View(model);
         }
     }
