@@ -1,21 +1,23 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Identity;
+@inject SignInManager<TARge25shop.Core.Domain.ApplicationUser> signInManager;
+@inject UserManager<TARge25shop.Core.Domain.ApplicationUser> userManager;
+
+@{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
 
     var navItems = new[]
-    {
-        (Text: "Home",         Controller: "Home",         Action: "Index",   Icon: "bi-house-door"),
-        (Text: "Privacy",      Controller: "Home",         Action: "Privacy", Icon: "bi-shield-lock"),
-        (Text: "Spaceship",    Controller: "Spaceship",    Action: "Index",   Icon: "bi-rocket-takeoff"),
-        (Text: "Kindergarten", Controller: "Kindergarten", Action: "Index",   Icon: "bi-emoji-smile"),
-        (Text: "Real estate",  Controller: "Realestate",   Action: "Index",   Icon: "bi-buildings"),
-        (Text: "Chuck Norris", Controller: "chucknorris",  Action: "Index",   Icon: "bi-lightning-charge"),
-        (Text: "Cocktails",    Controller: "cocktail",     Action: "Index",   Icon: "bi-cup-straw"),
-        (Text: "Weather",      Controller: "Weather",      Action: "Index",   Icon: "bi-cloud-sun"),
-        (Text: "Email",        Controller: "Email",        Action: "Index",   Icon: "bi-envelope-at"),
-        (Text: "Registration", Controller: "Account",      Action: "Register",Icon: "bi-person-plus"),
-        (Text: "Login",        Controller: "Account",      Action: "Login",   Icon: "bi bi-box-arrow-in-right")         
-    };
+{
+    (Text: "Home", Controller: "Home", Action: "Index", Icon: "bi-house-door"),
+    (Text: "Privacy", Controller: "Home", Action: "Privacy", Icon: "bi-shield-lock"),
+    (Text: "Spaceship", Controller: "Spaceship", Action: "Index", Icon: "bi-rocket-takeoff"),
+    (Text: "Kindergarten", Controller: "Kindergarten", Action: "Index", Icon: "bi-emoji-smile"),
+    (Text: "Real estate", Controller: "Realestate", Action: "Index", Icon: "bi-buildings"),
+    (Text: "Chuck Norris", Controller: "chucknorris", Action: "Index", Icon: "bi-lightning-charge"),
+    (Text: "Cocktails", Controller: "cocktail", Action: "Index", Icon: "bi-cup-straw"),
+    (Text: "Weather", Controller: "Weather", Action: "Index", Icon: "bi-cloud-sun"),
+    (Text: "Email", Controller: "Email", Action: "Index", Icon: "bi-envelope-at")
+};
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -100,6 +102,32 @@
             pointer-events: none;
             background: radial-gradient(circle, #000 0 35%, #6b4423 55%, transparent 72%);
         }
+            .western-dropdown {
+            background: linear-gradient(180deg, #1b1026, #3a1a3d);
+            border: 1px solid #f5c26b;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .5);
+            padding: 6px;
+        }
+
+        .western-dropdown .dropdown-item {
+            color: #f5e9d0;
+            font-weight: 600;
+            border-radius: 6px;
+            padding: 10px 15px;
+            transition: all .2s;
+        }
+
+        .western-dropdown .dropdown-item i {
+            color: #f5c26b;
+            margin-right: 8px;
+        }
+
+        .western-dropdown .dropdown-item:hover {
+            background: rgba(245, 194, 107, .15);
+            color: #f5c26b;
+            box-shadow: 0 0 8px rgba(245, 194, 107, .4);
+        }
 
         @@keyframes screen-shake {
             0%,100% { transform: translate(0,0); }
@@ -149,23 +177,98 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse">
-                    <ul class="navbar-nav ms-auto gap-lg-1">
-                        @foreach (var item in navItems)
-                        {
-                            var isActive = string.Equals(currentController, item.Controller, StringComparison.OrdinalIgnoreCase)
-                                           && string.Equals(currentAction, item.Action, StringComparison.OrdinalIgnoreCase);
-                            <li class="nav-item">
-                                <a class="nav-link app-link @(isActive ? "active" : "")"
-                                   asp-area="" asp-controller="@item.Controller" asp-action="@item.Action">
-                                    <i class="bi @item.Icon"></i>@item.Text
-                                </a>
-                            </li>
-                        }
-                    </ul>
-                </div>
+    <ul class="navbar-nav ms-auto gap-lg-1">
+        @foreach (var item in navItems)
+        {
+            if (!signInManager.IsSignedIn(User) &&
+                item.Controller != "Home")
+            {
+                continue;
+            }
+            var isActive = string.Equals(currentController, item.Controller, StringComparison.OrdinalIgnoreCase)
+                           && string.Equals(currentAction, item.Action, StringComparison.OrdinalIgnoreCase);
+
+            <li class="nav-item">
+                <a class="nav-link app-link @(isActive ? "active" : "")"
+                   asp-area="" asp-controller="@item.Controller" asp-action="@item.Action">
+                    <i class="bi @item.Icon"></i>@item.Text
+                </a>
+            </li>
+        }
+
+        @if (User.Identity?.IsAuthenticated == true)
+{
+    <li class="nav-item">
+        <span class="nav-link app-link">
+            <i class="bi bi-person-check"></i>
+            @User.Identity.Name
+        </span>
+    </li>
+
+    <li class="nav-item">
+        <form asp-controller="Account"
+              asp-action="Logout" method="post">
+            <button type="submit" class="btn nav-link app-link">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </button>
+        </form>
+    </li>
+
+    <li class="nav-item dropdown">
+        <button class="btn nav-link app-link dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+            <i class="bi bi-gear-fill"></i>
+            Manage account
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end nav-item western-dropdown">
+            <li>
+                <a class="dropdown-item"
+                   asp-controller="Account"
+                   asp-action="ChangePassword">
+                    <i class="bi bi-key"></i>
+                    Change password
+                </a>
+            </li>
+        </ul>
+    </li>
+}
+        else
+        {
+            <li class="nav-item">
+                <a class="nav-link app-link"
+                   asp-controller="Account" asp-action="Register">
+                    <i class="bi bi-person-plus"></i>
+                    Registration
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link app-link"
+                   asp-controller="Account" asp-action="Login">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Login
+                </a>
+            </li>
+        }
+    </ul>
+</div>
             </div>
         </nav>
     </header>
+    @if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill"></i>
+        @TempData["SuccessMessage"]
+
+        <button type="button" class="btn-close"
+                data-bs-dismiss="alert"></button>
+    </div>
+}
 
     <div class="container">
         <main role="main" class="pb-3">
@@ -192,7 +295,7 @@
             const arm = document.getElementById('cb-arm');
             const muzzle = document.getElementById('cb-muzzle');
             const shoulder = document.getElementById('cb-shoulder');
-            const links = document.querySelectorAll('.app-link');
+            const links = document.querySelectorAll('a.app-link');
             let busy = false;
 
             const sleep = ms => new Promise(r => setTimeout(r, ms));
