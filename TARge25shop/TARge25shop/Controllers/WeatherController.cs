@@ -1,10 +1,12 @@
 ﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TARge25shop.Core.ServiceInterface;
 using TARge25shop.Models;
 
 namespace TARge25shop.Controllers;
 
+[Authorize]
 public class WeatherController : Controller
 {
     private readonly IWeatherService _weatherService;

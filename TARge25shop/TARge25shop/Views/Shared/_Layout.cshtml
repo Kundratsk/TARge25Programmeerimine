@@ -143,7 +143,7 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark western-nav sticky-top mb-4">
+        <nav class="navbar navbar-expand  navbar-dark western-nav sticky-top mb-4">
             <div class="container-fluid">
                 <svg id="cowboy" viewBox="0 0 120 96" aria-hidden="true">
                     <!-- torso -->
@@ -177,7 +177,7 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse">
-    <ul class="navbar-nav ms-auto gap-lg-1">
+    <ul class="navbar-nav ms-auto gap-lg-1 flex-wrap">
         @foreach (var item in navItems)
         {
             if (!signInManager.IsSignedIn(User) &&
@@ -264,6 +264,15 @@
     <div class="alert alert-success alert-dismissible fade show" role="alert">
         <i class="bi bi-check-circle-fill"></i>
         @TempData["SuccessMessage"]
+
+        <button type="button" class="btn-close"
+                data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["ErrorMessage"]
 
         <button type="button" class="btn-close"
                 data-bs-dismiss="alert"></button>

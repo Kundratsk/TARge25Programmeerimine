@@ -1,15 +1,16 @@
-﻿using TARge25shop.Core.Domain;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
+using System.Globalization;
+using System.Security.Claims;
 using TARge25shop.ApplicationServices.Services;
+using TARge25shop.Core.Domain;
 using TARge25shop.Core.Dto;
 using TARge25shop.Core.ServiceInterface;
+using TARge25shop.Models;
 using TARge25shop.Models.Account;
 using RegisterViewModel = TARge25shop.Models.Account.RegisterViewModel;
-using System.Diagnostics;
-using TARge25shop.Models;
-using System.Globalization;
 
 namespace TARge25shop.Controllers
 {
@@ -326,6 +327,87 @@ namespace TARge25shop.Controllers
             }
 
             return View(model);
+        }
+        [HttpPost]
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+        public IActionResult ExternalLogin(string provider)
+        {
+            var redirectUrl = Url.Action("ExternalLoginCallback", "Account");
+
+            var properties = _signInManager
+                .ConfigureExternalAuthenticationProperties(provider, redirectUrl);
+
+            return Challenge(properties, provider);
+        }
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> ExternalLoginCallback()
+        {
+            var info = await _signInManager.GetExternalLoginInfoAsync();
+
+            if (info == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            var result = await _signInManager.ExternalLoginSignInAsync(
+                info.LoginProvider,
+                info.ProviderKey,
+                isPersistent: false);
+
+            if (result.Succeeded)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            if (result.IsLockedOut || result.IsNotAllowed)
+            {
+                TempData["ErrorMessage"] = "Sign in is not allowed.";
+                return RedirectToAction("Login");
+            }
+
+            var email = info.Principal.FindFirstValue(ClaimTypes.Email);
+
+            if (email == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            var user = await _userManager.FindByEmailAsync(email);
+
+            if (user != null)
+            {
+                TempData["ErrorMessage"] =
+                    "An account with this email already exists. Please sign in normally.";
+
+                return RedirectToAction("Login");
+            }
+
+            user = new ApplicationUser
+            {
+                UserName = email,
+                Email = email,
+                EmailConfirmed = true
+            };
+
+            var createResult = await _userManager.CreateAsync(user);
+
+            if (createResult.Succeeded)
+            {
+                var addLoginResult = await _userManager.AddLoginAsync(user, info);
+
+                if (addLoginResult.Succeeded)
+                {
+                    await _signInManager.SignInAsync(user, isPersistent: false);
+
+                    return RedirectToAction("Index", "Home");
+                }
+
+                await _userManager.DeleteAsync(user);
+            }
+
+            return RedirectToAction("Login");
         }
     }
 }

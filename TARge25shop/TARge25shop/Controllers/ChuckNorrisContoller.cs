@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using System.Net.Http;
 using TARge25shop.Core.ServiceInterface;
 using TARge25shop.Models.ChuckNorris;
 
 namespace TARge25shop.Controllers
 {
+    [Authorize]
     public class ChuckNorrisController : Controller
     {
         private readonly IChuckNorrisServices _chuckNorrisServices;

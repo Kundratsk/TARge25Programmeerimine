@@ -1,10 +1,12 @@
 ﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TARge25shop.Models.Cocktail;
 using TARge25shop.ServicesInterface;
 
 namespace TARge25shop.Controllers
 {
+    [Authorize]
     public class CocktailController : Controller
     {
         private readonly ICocktailServices _cocktailServices;

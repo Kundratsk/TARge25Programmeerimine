@@ -1,4 +1,5 @@
 ﻿using AspNetCoreGeneratedDocument;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TARge25shop.ApplicationServices.Services;
@@ -9,6 +10,7 @@ using TARge25shop.Models.Spaceship;
 
 namespace TARge25shop.Controllers
 {
+    [Authorize]
     public class SpaceshipController : Controller
     {
         // (teenuse hoidmiseks)

@@ -1,76 +1,158 @@
 ﻿@model TARge25shop.Models.Account.LoginViewModel
 
 <style>
-    form {
-        border: 3px solid #f1f1f1;
+    .login-card {
+        border-radius: 12px;
     }
 
-    input[type=text], input[type=email], input[type=password] {
-        width: 100%;
+    .google-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
         padding: 12px 20px;
-        margin: 8px 0;
-        display: inline-block;
         border: 1px solid #ccc;
-        box-sizing: border-box;
+        border-radius: 8px;
+        background-color: white;
+        color: #333;
+        font-weight: 600;
+        transition: all .2s;
     }
 
-
-    button:hover {
-        opacity: 0.8;
-    }
-
-    .cancelbtn {
-        width: auto;
-        padding: 10px 18px;
-        background-color: #f44336;
-    }
-
-    .container {
-        padding: 16px;
-    }
-
-    span.psw {
-        float: right;
-        padding-top: 16px;
-    }
-
-    @@media screen and (max-width: 300px) {
-        span.psw {
-            display: block;
-            float: none;
+        .google-btn:hover {
+            background-color: #f1f1f1;
+            border-color: #999;
         }
-        .cancelbtn {
-            width: 100%;
+
+        .google-btn img {
+            width: 24px;
+            height: 24px;
         }
-    }
 </style>
 
-<h2>Login</h2>
-<div class="card shadow-sm p-4" style="max-width: 750px">
+<div class="container mt-4">
+    <div class="row g-4">
 
-<form asp-controller="Account" asp-action="Login" method="post">
-    <div class="container">
-        <div asp-validation-summary="All" class="text-danger"></div>
+        <!-- Tavaline sisselogimine -->
+        <div class="col-12 col-lg-5">
+            <div class="card login-card shadow-sm p-4 h-100">
 
-        <label asp-for="Email"><b>Email</b></label>
-        <input asp-for="Email" type="email" placeholder="Enter your Email" required />
-        <span asp-validation-for="Email" class="text-danger"></span>
+                <h2 class="mb-4">Login</h2>
 
-        <label asp-for="Password"><b>Password</b></label>
-        <input asp-for="Password" type="password" placeholder="Enter your Password" required />
-        <span asp-validation-for="Password" class="text-danger"></span>
-        <label>
-               <input asp-for="RememberMe" type="checkbox" /> Remember me
-        </label>
-        <hr />
-        <button type="submit" class=" btn btn-outline-primary">Login</button>
+                <form asp-controller="Account"
+                      asp-action="Login"
+                      method="post">
 
-        
+                    <div asp-validation-summary="All"
+                         class="text-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email"
+                               class="form-label">Email</label>
+
+                        <input asp-for="Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="Enter your email" />
+
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password"
+                               class="form-label">Password</label>
+
+                        <input asp-for="Password"
+                               type="password"
+                               class="form-control"
+                               placeholder="Enter your password" />
+
+                        <span asp-validation-for="Password"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe"
+                               class="form-check-input" />
+
+                        <label asp-for="RememberMe"
+                               class="form-check-label">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-outline-primary w-100">
+                        Login
+                    </button>
+
+                    <hr />
+
+                    <div class="d-flex flex-wrap
+                        justify-content-between
+                        align-items-center gap-2">
+
+                        <a asp-controller="Home"
+                               asp-action="Index"
+                               class="btn btn-danger">
+                            Cancel
+                        </a>
+
+                        <a asp-controller="Account"
+                               asp-action="ForgotPassword">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- External login -->
+        <div class="col-12 col-lg-7">
+            <div class="card login-card shadow-sm p-4 h-100">
+
+                <h2 class="mb-3">External login</h2>
+
+                <p class="text-muted">
+                    Sign in using your existing account.
+                </p>
+
+                <hr />
+
+                <form asp-controller="Account"
+                      asp-action="ExternalLogin"
+                      method="post">
+
+                    <button type="submit"
+                            name="provider"
+                            value="Google"
+                            class="google-btn w-100">
+
+                        <img src="https://www.google.com/favicon.ico"
+                             alt="Google" />
+
+                        Continue with Google
+                    </button>
+
+                </form>
+
+                <div class="mt-auto pt-4 text-center">
+                    <p class="text-muted">
+                        Don't have an account?
+                    </p>
+
+                    <a asp-controller="Account"
+                           asp-action="Register"
+                           class="btn btn-outline-secondary">
+                        Create an account
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
     </div>
-
-    <div class="container" style="background-color:#f1f1f1">
-        <a asp-controller="Home" asp-action="Index" class="btn cancelbtn text-white">Cancel</a>
-        <span class="psw">Forgot <a asp-controller="Account" asp-action="ForgotPassword">password?</a></span>
-    </div>
-</form>
 </div>

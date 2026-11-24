@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TARge25shop.ApplicationServices.Services;
 using TARge25shop.Core.Domain;
@@ -10,6 +11,7 @@ using TARge25shop.Models.Realestate;
 
 namespace TARge25Shop.Controllers
 {
+    [Authorize]
     public class RealEstateController : Controller
     {
         private readonly IRealestateServices _realestateServices;
