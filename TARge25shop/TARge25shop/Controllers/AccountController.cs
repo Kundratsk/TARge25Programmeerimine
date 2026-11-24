@@ -195,6 +195,15 @@ namespace TARge25shop.Controllers
 
             return View(model);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            await _signInManager.SignOutAsync();
+
+            return RedirectToAction("Index", "Home");
+        }
         [HttpGet]
         [AllowAnonymous]
         public IActionResult ForgotPassword()
@@ -233,7 +242,7 @@ namespace TARge25shop.Controllers
             }
             return View(model);
         }
-
+        
 
         [HttpGet]
         [AllowAnonymous]
@@ -276,6 +285,46 @@ namespace TARge25shop.Controllers
                 }
                 
             }
+            return View(model);
+        }
+        [HttpGet]
+        [Authorize]
+        public IActionResult ChangePassword()
+        {
+            return View();
+        }
+        [HttpPost]
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var user = await _userManager.GetUserAsync(User);
+
+                if (user == null)
+                {
+                    return RedirectToAction("Login");
+                }
+
+                var result = await _userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+
+
+                if (result.Succeeded)
+                {
+                    await _signInManager.RefreshSignInAsync(user);
+                    TempData["SuccessMessage"] = "Password changed successfully!";
+
+                    return RedirectToAction("Index", "Home");
+                }
+                //Errorid
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+            }
+
             return View(model);
         }
     }

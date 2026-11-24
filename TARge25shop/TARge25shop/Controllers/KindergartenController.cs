@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TARge25shop.Core.Dto;
 using TARge25shop.Core.ServiceInterface;
@@ -7,6 +8,7 @@ using TARge25shop.Models.Kindergarten;
 
 namespace TARge25shop.Controllers
 {
+    [Authorize]
     public class KindergartenController : Controller
     {
         private readonly IKindergartenServices _kindergartenServices;
