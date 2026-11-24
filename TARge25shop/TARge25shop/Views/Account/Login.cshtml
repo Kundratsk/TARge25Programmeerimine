@@ -46,6 +46,7 @@
 </style>
 
 <h2>Login</h2>
+<div class="card shadow-sm p-4" style="max-width: 750px">
 
 <form asp-controller="Account" asp-action="Login" method="post">
     <div class="container">
@@ -58,12 +59,13 @@
         <label asp-for="Password"><b>Password</b></label>
         <input asp-for="Password" type="password" placeholder="Enter your Password" required />
         <span asp-validation-for="Password" class="text-danger"></span>
-
+        <label>
+               <input asp-for="RememberMe" type="checkbox" /> Remember me
+        </label>
+        <hr />
         <button type="submit" class=" btn btn-outline-primary">Login</button>
 
-        <label>
-            <input asp-for="RememberMe" type="checkbox" /> Remember me
-        </label>
+        
     </div>
 
     <div class="container" style="background-color:#f1f1f1">
@@ -71,3 +73,4 @@
         <span class="psw">Forgot <a asp-controller="Account" asp-action="ForgotPassword">password?</a></span>
     </div>
 </form>
+</div>
