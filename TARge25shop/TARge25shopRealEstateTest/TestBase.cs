@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using TARge25shop.ApplicationServices.Services;
 using TARge25shop.Core.ServiceInterface;
 using TARge25shop.Data;
@@ -28,6 +29,7 @@ namespace TARge25shopRealEstateTest
         {
             services.AddScoped<IRealestateServices, RealestateServices>();
             services.AddScoped<IFileServices, FileServices>();
+            services.AddScoped<IHostEnvironment, MockIHostEnvironment>();
 
             services.AddDbContext<TARge25ShopContext>(x =>
             {
