@@ -1,4 +1,5 @@
-﻿using TARge25shop.Core.Dto;
+﻿using TARge25shop.ApplicationServices.Services;
+using TARge25shop.Core.Dto;
 using TARge25shop.Core.ServiceInterface;
 
 namespace TARge25shopRealEstateTest
@@ -24,6 +25,36 @@ namespace TARge25shopRealEstateTest
 
             //assert
             Assert.NotNull(result);
+        }
+
+        //testime detailAsync. Ei leia andmebaasist ülesse ankeeti 
+
+        [Fact]
+        public async Task ShouldNot_GetByIdRealEstate_WhenReturnsNotEqual()
+        {
+            //arrange
+            RealestateDto dto = MockRealEstateData();
+            Guid guid = Guid.Parse("bfb2060d-b6cf-454d-9721-9c7ea2240d79");
+
+            //act
+            var createResult = await Svc<IRealestateServices>().Create(dto);
+            var realResult = await Svc<IRealestateServices>().DetailAsync((Guid)createResult.Id);
+
+            //assert
+            Assert.NotEqual(createResult.Id, realResult.Id);
+        }
+
+        private RealestateDto MockRealEstateData()
+        {
+            return new RealestateDto
+            {
+                Area = 110,
+                Location = "Tallinn",
+                RoomNumber = 3,
+                BuildingType = "Korter",
+                CreatedAt = DateTime.Now,
+                ModifiedAt = DateTime.Now
+            };
         }
     }
 }
