@@ -27,6 +27,7 @@ namespace TARge25shopRealEstateTest
         public virtual void SetupServices(IServiceCollection services)
         {
             services.AddScoped<IRealestateServices, RealestateServices>();
+            services.AddScoped<IFileServices, FileServices>();
 
             services.AddDbContext<TARge25ShopContext>(x =>
             {
@@ -53,7 +54,12 @@ namespace TARge25shopRealEstateTest
 
         protected T Svc<T>()
         {
-            return serviceProvider
+            return serviceProvider.GetService<T>();
+        }
+
+        public void Dispose()
+        {
+
         }
     }
 }

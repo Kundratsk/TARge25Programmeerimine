@@ -1,11 +1,29 @@
-﻿namespace TARge25shopRealEstateTest
+﻿using TARge25shop.Core.Dto;
+using TARge25shop.Core.ServiceInterface;
+
+namespace TARge25shopRealEstateTest
 {
     public class RealEstateTest : TestBase
     {
         [Fact]
-        public void Test1()
+        public async Task ShouldNot_AddEmptyRealestate_WhenReturnResult()
         {
+            //Arrange
+            RealestateDto dto = new()
+            {
+                Area = 120.9,
+                Location = "Test Location",
+                RoomNumber = 1,
+                BuildingType = "House",
+                CreatedAt = DateTime.Now,
+                ModifiedAt = DateTime.Now
+            };
 
+            //act
+            var result = await Svc<IRealestateServices>().Create(dto);
+
+            //assert
+            Assert.NotNull(result);
         }
     }
 }
