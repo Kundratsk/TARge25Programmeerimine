@@ -3,4 +3,5 @@
   <Project Path="TARge25shop.Core/TARge25shop.Core.csproj" Id="d4e71467-2bc2-4640-b40c-af1c5898b3e9" />
   <Project Path="TARge25shop.Data/TARge25shop.Data.csproj" Id="f054b18c-3b30-4768-993b-563f78448a40" />
   <Project Path="TARge25shop/TARge25shop.csproj" />
+  <Project Path="TARge25shopRealEstateTest/TARge25shopRealEstateTest.csproj" />
 </Solution>
