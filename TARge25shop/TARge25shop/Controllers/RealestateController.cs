@@ -76,6 +76,7 @@ namespace TARge25Shop.Controllers
                     }).ToArray()
             };
 
+            
             var result = await _realestateServices.Create(dto);
 
             if (result == null)
