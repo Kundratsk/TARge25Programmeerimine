@@ -19,5 +19,22 @@ namespace TARge25shop.Data
         public DbSet<Book> Books { get; set; }
         public DbSet<Reader> Readers { get; set; }
         public DbSet<Loan> Loans { get; set; }
+
+            protected override void OnModelCreating(ModelBuilder modelBuilder)
+            {
+                base.OnModelCreating(modelBuilder);
+
+                modelBuilder.Entity<Loan>()
+                    .HasOne(x => x.Book)
+                    .WithMany(x => x.Loans)
+                    .HasForeignKey(x => x.BookId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                modelBuilder.Entity<Loan>()
+                    .HasOne(x => x.Reader)
+                    .WithMany(x => x.Loans)
+                    .HasForeignKey(x => x.ReaderId)
+                    .OnDelete(DeleteBehavior.Restrict);
+        }
     }
 }
