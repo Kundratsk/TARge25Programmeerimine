@@ -63,6 +63,8 @@ namespace TARge25shop.ApplicationServices.Services
         public async Task<Book?> DetailAsync(Guid id)
         {
             var book = await _context.Books
+                .Include(x => x.Loans)
+                .ThenInclude(x => x.Reader)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             return book;
