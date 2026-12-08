@@ -193,6 +193,49 @@ namespace TARge25Shop.RealEstateTest
             
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+
+        public async Task Should_ReturnRealEstate_WhenSearchById(bool objectExists)
+        {
+            //Arrange
+            Guid id;
+
+            if (objectExists)
+            {
+                var created = await Svc<IRealestateServices>().Create(
+                    new RealestateDto
+                    {
+                        Area = 75.0,
+                        RoomNumber = 3,
+                        Location = "Mustamäe",
+                        BuildingType = "House"
+                    });
+
+                id = (Guid)created.Id;
+            }
+            else
+            {
+                id = Guid.NewGuid();
+            }
+            //act
+            var result = await Svc<IRealestateServices>().DetailAsync(id);
+
+            //assert
+
+            if (objectExists)
+            {
+                Assert.NotNull(result);
+                Assert.Equal(id, result.Id);
+                Assert.Equal("Mustamäe", result.Location);
+            }
+            else
+            {
+                Assert.Null(result);
+            }
+        }
+
 
         //TestAndmed
         private RealestateDto MockRealEstateData()

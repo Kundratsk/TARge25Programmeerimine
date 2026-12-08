@@ -16,5 +16,8 @@ namespace TARge25shop.Data
         public DbSet<FileToApi> FileToApis { get; set; }
         public DbSet<Realestate> Realestate { get; set; }
         public DbSet<FileToDatabase> FileToDatabases { get; set; }
+        public DbSet<Book> Books { get; set; }
+        public DbSet<Reader> Readers { get; set; }
+        public DbSet<Loan> Loans { get; set; }
     }
 }
