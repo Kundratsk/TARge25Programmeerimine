@@ -9,7 +9,7 @@ namespace TARge25shop.Core.ServiceInterface
     {
         Task<Loan?> DetailAsync(Guid Id);
         Task<List<Loan>> GetAllAsync();
-        Task<Loan> GetReaderLoans(Guid ReaderId);
+        Task<List<Loan>> GetReaderLoans(Guid ReaderId);
         Task<List<Loan>> GetActiveLoans();
         Task<Loan> BorrowBook(Guid bookId, Guid readerId);
         Task<Loan> ReturnBook(Guid loanId);
