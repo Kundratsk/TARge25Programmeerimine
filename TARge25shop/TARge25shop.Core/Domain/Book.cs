@@ -8,7 +8,7 @@ public class Book
     public string Author { get; set; } = string.Empty;
     public ICollection<Loan> Loans { get; set; }
         = new List<Loan>();
-    public bool IsAvailable { get; set; }
+    public bool IsAvailable { get; set; } = true;
     public int? PublishedYear { get; set; }
 
 }
