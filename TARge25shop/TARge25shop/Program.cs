@@ -34,6 +34,9 @@ namespace TARge25shop
             });
             builder.Services.AddScoped<IEmailServices, EmailServices>();
             builder.Services.AddHttpClient(); //uuri mis teeb
+            builder.Services.AddScoped<IBookServices, BookServices>();
+            builder.Services.AddScoped<ILoanServices, LoanServices>();
+            builder.Services.AddScoped<IReaderServices, ReaderServices>();
 
 
 
