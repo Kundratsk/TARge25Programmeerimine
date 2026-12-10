@@ -13,6 +13,9 @@ namespace TARge25shop.Core.ServiceInterface
         Task<Book?> DetailAsync(Guid id);
         Task<Book?> Delete(Guid id);
         Task<List<Book>> GetAllAsync();
-       
+        Task<List<Book>> GetByYear(int year);
+        Task<List<Book>> GetByTitle(string title);
+        Task<List<Book>> GetByAuthor(string author);
+        Task<List<Book>> GetUnavailableBooks();
     }
 }

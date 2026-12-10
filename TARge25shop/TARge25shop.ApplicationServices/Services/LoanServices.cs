@@ -142,5 +142,14 @@ namespace TARge25shop.ApplicationServices.Services
             //Tagasta laenutus.
             return loan;
         }
+        public async Task<List<Loan>> GetLoansByReader(Guid readerId)
+        {
+            var loans = await _context.Loans
+                .Include(x => x.Reader)
+                .Where(x => x.ReaderId== readerId)
+                .Select(x => x.Reader)
+                .ToListAsync();
+            return loans;
+        }
     }
 }

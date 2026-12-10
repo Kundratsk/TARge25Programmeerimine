@@ -97,5 +97,38 @@ namespace TARge25shop.ApplicationServices.Services
 
             return book;
         }
+        public async Task<List<Book>> GetByYear(int year)
+        {
+            var books = await _context.Books
+                .Where(x => x.PublishedYear == year)
+                .ToListAsync();
+
+            return books;
+        }
+        public async Task<List<Book>> GetByTitle(string title)
+        {
+            var books = await _context.Books
+                .Where(x => x.Title.Contains(title))
+                .ToListAsync();
+
+            return books;
+        }
+
+        public async Task<List<Book>> GetByAuthor(string author)
+        {
+            var books = await _context.Books
+                .Where(x => x.Author.Contains(author))
+                .ToListAsync();
+            return books;
+        }
+
+        public async Task<List<Book>> GetUnavailableBooks()
+        {
+            var books = await _context.Books
+                .Where(x => !x.IsAvailable)
+                .ToListAsync();
+            return books;
+        }
+
     }
 }

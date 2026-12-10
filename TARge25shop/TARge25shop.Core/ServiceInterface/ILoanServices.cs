@@ -13,5 +13,6 @@ namespace TARge25shop.Core.ServiceInterface
         Task<List<Loan>> GetActiveLoans();
         Task<Loan> BorrowBook(Guid bookId, Guid readerId);
         Task<Loan> ReturnBook(Guid loanId);
+        Task<List<Loan>> GetLoansByReader(Guid readerId);
     }
 }
