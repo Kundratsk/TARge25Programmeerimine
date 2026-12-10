@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using TARge25shop.ApplicationServices.Services;
 using TARge25shop.Core.Dto;
 using TARge25shop.Core.ServiceInterface;
 using TARge25shop.Data;
@@ -134,7 +135,28 @@ namespace TARge25shop.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(Guid id)
         {
-            return View();
+            await _bookServices.Delete(id);
+
+            return RedirectToAction(nameof(Index));
+        }
+        [HttpGet]
+
+        public async Task<IActionResult> Details(Guid id)
+        {
+            var book = await _bookServices.DetailAsync(id);
+            if (book == null)
+            {
+                return NotFound();
+            }
+            var vm = new BookDetailViewModel
+            {
+                Id = book.Id,
+                Author = book.Author,
+                Title = book.Title,
+                PublishedYear = book.PublishedYear,
+                IsAvailable = book.IsAvailable
+            };
+            return View(vm);
         }
     }
 }
