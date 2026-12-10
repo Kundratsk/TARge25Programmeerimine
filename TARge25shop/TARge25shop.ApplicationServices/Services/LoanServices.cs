@@ -145,6 +145,7 @@ namespace TARge25shop.ApplicationServices.Services
         public async Task<List<Loan>> GetLoansByReader(Guid readerId)
         {
             var loans = await _context.Loans
+                .Include(x => x.Book)
                 .Include(x => x.Reader)
                 .Where(x => x.ReaderId== readerId)
                 .ToListAsync();
