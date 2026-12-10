@@ -1,0 +1,84 @@
+﻿@model IEnumerable<TARge25shop.Models.Loan.LoanIndexViewModel>
+
+<h1>Loans</h1>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Borrow Book
+</a>
+
+<form asp-action="Index" method="get" class="d-flex gap-2 mb-3">
+
+    <select name="readerId"
+            asp-items="ViewBag.Readers"
+            class="form-select">
+        <option value="">All readers</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Clear
+    </a>
+
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Reader</th>
+            <th>Loan Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var loan in Model)
+        {
+            <tr>
+                <td>@loan.BookTitle</td>
+                <td>@loan.ReaderName</td>
+                <td>@loan.LoanDate.ToString("dd.MM.yyyy")</td>
+
+                <td>
+                    @(loan.ReturnDate?.ToString("dd.MM.yyyy") ?? "-")
+                </td>
+
+                <td>
+                    @if (loan.ReturnDate == null)
+                    {
+                        <span class="badge bg-warning text-dark">
+                            On loan
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">
+                            Returned
+                        </span>
+                    }
+                </td>
+
+                <td>
+                    @if (loan.ReturnDate == null)
+                    {
+                        <form asp-action="ReturnBook" method="post">
+                            <input type="hidden"
+                                   name="id"
+                                   value="@loan.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Return
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
