@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using TARge25shop.ApplicationServices.Services;
+using TARge25shop.Core.Domain;
 using TARge25shop.Core.Dto;
 using TARge25shop.Core.ServiceInterface;
 using TARge25shop.Data;
@@ -18,9 +19,31 @@ namespace TARge25shop.Controllers
             _bookServices = bookServices;
         }
 
-        public async Task<IActionResult> Index()
+        [HttpGet]
+        public async Task<IActionResult> Index(string? title, string? author, int? year, bool unavailable = false)
         {
-            var books = await _bookServices.GetAllAsync();
+            IEnumerable<Book> books;
+
+            if (!string.IsNullOrWhiteSpace(title))
+            {
+                books = await _bookServices.GetByTitle(title);
+            }
+            else if (!string.IsNullOrWhiteSpace(author))
+            {
+                books = await _bookServices.GetByAuthor(author);
+            }
+            else if (year.HasValue)
+            {
+                books = await _bookServices.GetByYear(year.Value);
+            }
+            else if (unavailable)
+            {
+                books = await _bookServices.GetUnavailableBooks();
+            }
+            else
+            {
+                books = await _bookServices.GetAllAsync();
+            }
 
             var result = books.Select(x => new BookIndexViewModel
             {
@@ -135,7 +158,38 @@ namespace TARge25shop.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(Guid id)
         {
-            await _bookServices.Delete(id);
+            try
+            {
+                var result = await _bookServices.Delete(id);
+
+                if (result == null)
+                {
+                    return NotFound();
+                }
+
+                TempData["SuccessMessage"] = "Book successfully deleted.";
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+
+                var book = await _bookServices.DetailAsync(id);
+
+                if (book == null)
+                {
+                    return NotFound();
+                }
+
+                var vm = new BookDeleteViewModel
+                {
+                    Id = book.Id,
+                    Author = book.Author,
+                    Title = book.Title,
+                    PublishedYear = book.PublishedYear
+                };
+
+                return View("Delete", vm);
+            }
 
             return RedirectToAction(nameof(Index));
         }

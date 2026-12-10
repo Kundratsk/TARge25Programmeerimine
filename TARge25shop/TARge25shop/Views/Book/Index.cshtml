@@ -1,0 +1,86 @@
+﻿@model IEnumerable<TARge25shop.Models.Library.Book.BookIndexViewModel>
+
+<h1>Library</h1>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Add Book
+</a>
+
+<div class="d-flex flex-wrap gap-3 mb-4">
+
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="text" name="title"
+               class="form-control"
+               placeholder="Raamatu pealkiri" />
+
+        <button type="submit" class="btn btn-primary">
+            Otsi
+        </button>
+    </form>
+
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="text" name="author"
+               class="form-control"
+               placeholder="Autor" />
+
+        <button type="submit" class="btn btn-primary">
+            Otsi
+        </button>
+    </form>
+
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="number" name="year"
+               class="form-control"
+               placeholder="Ilmumisaasta" />
+
+        <button type="submit" class="btn btn-primary">
+            Otsi
+        </button>
+    </form>
+
+    <a asp-action="Index"
+       asp-route-unavailable="true"
+       class="btn btn-warning">
+        Laenutuses olevad
+    </a>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Kõik raamatud
+    </a>
+
+
+
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Published Year</th>
+            <th>Availability</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.PublishedYear</td>
+                <td>@book.IsAvailable</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@book.Id"
+                       class="btn btn-info">Details</a>
+
+                    <a asp-action="Update" asp-route-id="@book.Id"
+                       class="btn btn-warning">Update</a>
+
+                    <a asp-action="Delete" asp-route-id="@book.Id"
+                       class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

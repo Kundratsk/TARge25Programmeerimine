@@ -10,6 +10,7 @@
 {
     (Text: "Home", Controller: "Home", Action: "Index", Icon: "bi-house-door"),
     (Text: "Privacy", Controller: "Home", Action: "Privacy", Icon: "bi-shield-lock"),
+    (Text: "Library", Controller: "Book", Action: "Index", Icon: "bi-book"),
     (Text: "Spaceship", Controller: "Spaceship", Action: "Index", Icon: "bi-rocket-takeoff"),
     (Text: "Kindergarten", Controller: "Kindergarten", Action: "Index", Icon: "bi-emoji-smile"),
     (Text: "Real estate", Controller: "Realestate", Action: "Index", Icon: "bi-buildings"),
@@ -181,7 +182,10 @@
         @foreach (var item in navItems)
         {
             if (!signInManager.IsSignedIn(User) &&
-                item.Controller != "Home")
+                item.Controller != "Home" &&
+                item.Controller != "Book" && 
+                item.Controller != "Reader" &&
+                item.Controller != "Loan")
             {
                 continue;
             }

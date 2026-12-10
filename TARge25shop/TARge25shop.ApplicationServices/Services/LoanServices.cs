@@ -147,8 +147,8 @@ namespace TARge25shop.ApplicationServices.Services
             var loans = await _context.Loans
                 .Include(x => x.Reader)
                 .Where(x => x.ReaderId== readerId)
-                .Select(x => x.Reader)
                 .ToListAsync();
+
             return loans;
         }
     }

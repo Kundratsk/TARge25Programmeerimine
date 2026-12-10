@@ -1,0 +1,46 @@
+﻿@model TARge25shop.Models.Library.Book.BookCreateUpdateViewModel
+
+@{
+    var isUpdate = Model.Id.HasValue;
+}
+
+<h1>@(isUpdate ? "Update Book" : "Add Book")</h1>
+
+<form asp-action="@(isUpdate ? "Update" : "Create")" method="post">
+
+    <input asp-for="Id" type="hidden" />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Author" class="form-label"></label>
+        <input asp-for="Author" class="form-control" />
+        <span asp-validation-for="Author" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PublishedYear" class="form-label">Published year</label>
+        <input asp-for="PublishedYear" class="form-control" />
+        <span asp-validation-for="PublishedYear" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        @(isUpdate ? "Update" : "Create")
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
