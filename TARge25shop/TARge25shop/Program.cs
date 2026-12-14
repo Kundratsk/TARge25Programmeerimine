@@ -6,6 +6,7 @@ using TARge25shop.ServicesInterface;
 using TARge25shop.Services;
 using TARge25shop.Core.Domain;
 using Microsoft.AspNetCore.Identity;
+using TARge25shop.Hubs;
 
 namespace TARge25shop
 {
@@ -17,8 +18,10 @@ namespace TARge25shop
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddSignalR();
+
             builder.Services.AddDbContext<TARge25ShopContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddScoped<ISpaceshipServices, SpaceshipServices>();
             builder.Services.AddScoped<IKindergartenServices, KindergartenServices>();
             builder.Services.AddScoped<IFileServices, FileServices>();
@@ -91,6 +94,8 @@ namespace TARge25shop
                 var dbContext = scope.ServiceProvider.GetRequiredService<TARge25ShopContext>();
                 dbContext.Database.Migrate();
             }
+
+            app.MapHub<ChatHub>("/chatHub");
 
             app.Run();
         }

@@ -29,3 +29,158 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.chat-container {
+    max-width: 850px;
+    height: 550px;
+    margin: 30px auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #334155;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Vestluse päis */
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.chat-avatar {
+    font-size: 24px;
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #334155;
+}
+
+.chat-header span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Vestlusala */
+.message-list {
+    flex: 1;
+    min-height: 0;
+    padding: 20px;
+    background: #f5f6f8;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Sõnumid */
+.message {
+    background: #ffffff;
+    padding: 10px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    max-width: 75%;
+    align-self: flex-start;
+    overflow-wrap: anywhere;
+}
+
+    .message strong {
+        color: #526d94;
+        display: block;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+.welcome-message {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* Sõnumi sisestamine */
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+}
+
+    .chat-input-area input {
+        min-width: 0;
+        padding: 10px 12px;
+        border: 1px solid #d5dbe3;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #334155;
+        outline: none;
+    }
+
+#userInput {
+    width: 120px;
+}
+
+#messageInput {
+    flex: 1;
+}
+
+.chat-input-area input:focus {
+    border-color: #526d94;
+}
+
+/* Saatmisnupp */
+.chat-input-area button {
+    background: #526d94;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+    .chat-input-area button:hover {
+        background: #405a80;
+    }
+
+/* Mobiilivaade */
+@media (max-width: 600px) {
+    .chat-container {
+        margin: 15px auto;
+        height: 75vh;
+    }
+
+    .chat-input-area {
+        flex-wrap: wrap;
+    }
+
+    #userInput {
+        width: 100%;
+    }
+}
+.message-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    .message-list > * {
+        flex-shrink: 0;
+    }
+
+.message {
+    position: relative;
+    display: block;
+    height: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
