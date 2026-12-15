@@ -42,10 +42,10 @@
             <tr>
                 <td>@loan.BookTitle</td>
                 <td>@loan.ReaderName</td>
-                <td>@loan.LoanDate.ToString("dd.MM.yyyy")</td>
+                <td>@loan.LoanDate.ToString("dd.MM.yyyy HH:mm:ss")</td>
 
                 <td>
-                    @(loan.ReturnDate?.ToString("dd.MM.yyyy") ?? "-")
+                    @(loan.ReturnDate?.ToString("dd.MM.yyyy HH:mm:ss") ?? "-")
                 </td>
 
                 <td>
